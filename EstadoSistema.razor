@@ -1,0 +1,45 @@
+﻿<h3>EstadoSistema</h3>
+
+@page "/EstadoSistema"
+
+@rendermode InteractiveServer
+
+@code {
+    [Parameter]
+    public int CodigoEstado { get; set; }
+
+    private string mensaje = "";
+    private string color = "";
+
+    protected override void OnParametersSet()
+    {
+        if (CodigoEstado == 200)
+        {
+            mensaje = "Sistema Operacional";
+            color = "green";
+        }
+        else if (CodigoEstado == 404)
+        {
+            mensaje = "Recurso No Encontrado";
+            color = "yellow";
+        }
+        else if (CodigoEstado == 500)
+        {
+            mensaje = "Error Interno del Servidor";
+            color = "red";
+        }
+        else
+        {
+            mensaje = "Estado Desconocido";
+            color = "gray";
+        }
+    }
+
+}
+
+<div style="padding:10px; margin:5px; color:white; background-color:@color;">
+    <strong>@CodigoEstado</strong> - @mensaje
+</div>
+
+
+@*no supe vincularlo para mostrar diferentes estados...*@
